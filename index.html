@@ -4,8 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-handelsapplikation</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <header class="app-header">
+        <h1>Min webbshop</h1>
+        <button id="cart-toggle-btn" type="button">
+            varukorg (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="controls" aria-label="Filterering och sortering">
+            <input id="search-input" type="search" placeholder="Sök produkter">
+            <select id="category-select" aria-label="Filtrera på kategori">
+                <option value="all">Alla kategorier</option>
+            </select>
+            <select id="sort-select" aria-label="Sortera produkter">
+                <option value="default">Standardordning</option>
+                <option value="price-asc">Pris: Lägst först</option>
+                <option value="price-desc">Pris: Högst först</option>
+            </select>
+        </section>
+
+        <p id="status-message" role="status" aria-live="polite"></p>
+
+        <section id="product-list" class="product-grid" aria-label="Produkter"</section>
+        
+        <aside id="cart-panel" class="cart-panel" aria-label="Varukorg">
+            <h2>Varukorg</h2>
+            <ul id="cart-items"></ul>
+            <p id="cart-total">Totalt: 0 kr</p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
