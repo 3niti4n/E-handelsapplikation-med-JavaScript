@@ -17,7 +17,7 @@ function setStatusMessage(message, type = "info") {
     statusMessageEl.className = type === "error" ? "status-error" : "status-info";
 }
 
-async function fetchProducts() {
+async function fetchProducts(url = API_URL) {
     setStatusMessage("Hämtar produkter...", "info");
 
     try {
