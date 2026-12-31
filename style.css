@@ -166,3 +166,11 @@ button:hover {
     font-weight: 700;
     font-size: 1.05rem;
 }
+
+.cart-panel {
+    display: none;
+}
+
+.cart-panel.is-open {
+    display: block;
+}
