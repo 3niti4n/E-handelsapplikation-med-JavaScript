@@ -11,6 +11,8 @@ const cartTotalEl = document.querySelector("#cart-total");
 const clearCartBtn = document.querySelector("#clear-cart-btn");
 const cartToggleBtn = document.querySelector("#cart-toggle-btn");
 const cartPanelEl = document.querySelector("#cart-panel");
+const categoryFilter = document.getElementById("category-filter");
+const sortSelect = document.getElementById("sort-select");
 
 
 function setStatusMessage(message, type = "info") {
@@ -213,13 +215,66 @@ if (cartToggleBtn && cartPanelEl) {
     });
 }
 
+function populateCategories(productList) {
+    const categories = [...new Set(productList.map((product) => product.category))];
+
+    categories.forEach((category) => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        categoryFilter.appendChild(option);
+    });
+}
+
+function getFilteredAndSortedProducts() {
+    const selectedCategory = categoryFilter.value;
+    const sortOption = sortSelect.value;
+
+    let result = 
+      selectedCategory === "all"
+         ? [...products]
+         : products.filter((product) => product.category === selectedCategory);
+
+
+    switch (sortOption) {
+        case "price-asc":
+            result.sort((a, b) => a.price - b.price);
+            break;
+        case "price-desc":
+            result.sort((a, b) => b.price - a.price);
+            break;
+        case "title-asc":
+            result.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+            break;
+        case "title-desc":
+            result.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+            break;
+    }
+
+    return result;
+}
+
+function updateProductView() {
+    const filteredProducts = getFilteredAndSortedProducts();
+    renderProducts(filteredProducts);
+}
+
 async function initApp() {
     cart = loadCart();
     renderCart();
     
     products = await fetchProducts();
     renderProducts(products);
+    populateCategories(products);
+
+    if (categoryFilter) {
+        categoryFilter.addEventListener("change", updateProductView);
+    }
+    if (sortSelect) {
+    sortSelect.addEventListener("change", updateProductView);
+    }
 }
 
 initApp();
 
+ 
